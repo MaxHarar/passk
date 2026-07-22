@@ -1,0 +1,17 @@
+{
+  "name": "passk",
+  "version": "0.1.0",
+  "description": "Model-agnostic eval harness for tool-calling agents — pass@k and pass^k over state-verified tasks",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "passk": "src/cli.ts" },
+  "scripts": {
+    "test": "bun test",
+    "eval:mock": "bun src/cli.ts run --provider scripted --trials 3 --k 2",
+    "eval:ollama": "bun src/cli.ts run --provider ollama --model llama3.1:8b --trials 4 --k 2",
+    "eval:claude": "bun src/cli.ts run --provider claude-code --model haiku --trials 4 --k 2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.0"
+  }
+}
