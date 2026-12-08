@@ -8,7 +8,7 @@ Zero runtime dependencies. TypeScript + [bun](https://bun.sh).
 
 ## Why pass^k
 
-pass@k asks *"can the agent do this at least once in k tries?"* — the classic capability metric. pass^k, introduced with [τ-bench](https://arxiv.org/abs/2406.12045), asks the production question: *"does it succeed every time?"* An agent that books the right flight 4 times out of 5 has strong pass@k and terrible pass^k — and it's the second number your customers experience.
+pass@k asks *"can the agent do this at least once in k tries?"* — the classic capability metric. pass^k, introduced by [Sierra](https://sierra.ai) with [τ-bench](https://arxiv.org/abs/2406.12045), asks the production question: *"does it succeed every time?"* An agent that books the right flight 4 times out of 5 has strong pass@k and terrible pass^k — and it's the second number your customers experience.
 
 Both are computed with unbiased estimators over `n` trials with `c` successes:
 
@@ -90,6 +90,25 @@ This is a deliberate v1 design choice: it makes model-agnosticism real (any text
 ## Adding tasks and providers
 
 A task is a prompt, an environment factory, and a state check — see `src/tasks/index.ts`. A provider is one `chat()` implementation — see `src/providers/`. The `scripted` provider replays known-good action sequences and runs in CI on every push, so the harness itself is continuously eval-tested without model costs.
+
+## Credit and related work
+
+passk exists because of Sierra's research. The metric, and the idea of judging an agent on the final state of a database instead of on its transcript, both come from there.
+
+- **Sierra's write-up:** [τ-bench: benchmarking AI agents for the real world](https://sierra.ai/blog/benchmarking-ai-agents)
+- **The paper:** Yao et al., [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045)
+- **Sierra's benchmark code:** [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench)
+
+Where I use the same method:
+
+- **[sierra-tau-demo](https://github.com/MaxHarar/sierra-tau-demo)**: an airline agent scored against the τ-bench policy, live at [maxharar.com/sierra](https://maxharar.com/sierra).
+- **[Pass^k Mutual](https://maxharar.com/insurance)**: an insurance quote and policy-service agent with its eval results on the page.
+- **[ai-native-voice-quote](https://github.com/MaxHarar/ai-native-voice-quote)**: a phone quoting line whose evals use the pass^k estimator from this repo.
+
+What I wrote about it:
+
+- [The Best Thing My Agent Did Was Say No](https://maxharar.com/blog/the-best-thing-my-agent-did-was-say-no)
+- [Everyone Has the Same Model](https://maxharar.com/blog/everyone-has-the-same-model)
 
 ## License
 
